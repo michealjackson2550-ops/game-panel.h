@@ -6,7 +6,7 @@ class OverlayService : Service() {
     private lateinit var root: LinearLayout; private lateinit var pill: TextView; private lateinit var panel: LinearLayout; private lateinit var st: TextView
     private var open = false; @Volatile private var alive = true
     override fun onBind(i: Intent?) = null
-    private fun btn(t: String, c: Int, fn: () -> Unit) = Button(this).apply { text = t; textSize = 11f; setTextColor(Color.WHITE); setBackgroundColor(c); setPadding(14,8,14,8); setOnClickListener { thread { val m = fn(); Handler(Looper.getMainLooper()).post { st.text = m } } } }
+    private fun btn(t: String, c: Int, fn: () -> Unit) = Button(this).apply { text = t; textSize = 11f; setTextColor(Color.WHITE); setBackgroundColor(c); setPadding(14,8,14,8); setOnClickListener { fn() } }
     private fun btnSync(t: String, c: Int, fn: () -> String) = Button(this).apply { text = t; textSize = 11f; setTextColor(Color.WHITE); setBackgroundColor(c); setPadding(14,8,14,8); setOnClickListener { thread { val m = fn(); Handler(Looper.getMainLooper()).post { st.text = m } } } }
     override fun onCreate() {
         super.onCreate()
